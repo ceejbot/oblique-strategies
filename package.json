@@ -19,9 +19,9 @@
   "main": "index.js",
   "repository": {
     "type": "git",
-    "url": "git://github.com/ceejbot/oblique-strategies.git"
+    "url": "git+https://github.com/ceejbot/oblique-strategies.git"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node test/index.test.js"
   }
 }
