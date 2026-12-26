@@ -172,10 +172,21 @@ var strategies =
 
 
 
-exports.strategies = strategies;
+var editions = require('./editions.json');
 
-exports.draw = function draw()
+exports.strategies = strategies;
+exports.editions = editions;
+
+exports.draw = function draw(edition)
 {
-	var random = Math.floor(Math.random() * (strategies.length + 1));
-    return strategies[random];
+    var deck = strategies;
+    if (edition !== undefined && edition !== null) {
+        var key = String(edition);
+        if (!Object.prototype.hasOwnProperty.call(editions, key)) {
+            throw new RangeError('Unknown edition: ' + edition + ' (expected 1-5)');
+        }
+        deck = editions[key];
+    }
+    var random = Math.floor(Math.random() * deck.length);
+    return deck[random];
 };
